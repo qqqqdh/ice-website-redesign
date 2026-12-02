@@ -31,8 +31,8 @@ jobs:
         run: |
           mkdir -p _site/src
           cp index.html _site/
-          cp src/style.css src/app.js _site/src/
-          cp -R assets _site/assets
+          cp src/style.css src/home.css src/app.js _site/src/
+          cp -R assets pages _site/
           touch _site/.nojekyll
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
