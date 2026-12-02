@@ -41,32 +41,36 @@ class SiteHTML(HTMLParser):
             self.handle_endtag(tag)
 
 
-def check_site(root):
-    root = root.resolve()
-    index = root / "index.html"
+def parse_page(path):
     page = SiteHTML()
-    page.feed(index.read_text(encoding="utf-8"))
+    page.feed(path.read_text(encoding="utf-8"))
     page.close()
     if page.stack:
-        raise ValueError(f"Unclosed tags: {', '.join(page.stack)}")
-
-    for reference in page.files:
-        url = urlsplit(reference)
-        if url.scheme or url.netloc:
-            continue
-        if url.path.startswith("/"):
-            raise ValueError(f"Use a relative path for GitHub Pages: {reference}")
-        target = (root / unquote(url.path)).resolve() if url.path else index
-        if not target.is_relative_to(root):
-            raise ValueError(f"Reference leaves the site directory: {reference}")
-        if not target.is_file() or target.stat().st_size == 0:
-            raise ValueError(f"Missing or empty file: {reference}")
-        if target == index and url.fragment:
-            page.references.append(unquote(url.fragment))
-
+        raise ValueError(f"{path.name}: unclosed tags: {', '.join(page.stack)}")
     for identifier in page.references:
         if identifier not in page.ids:
-            raise ValueError(f"Missing target id: {identifier}")
+            raise ValueError(f"{path.name}: missing target id: {identifier}")
+    return page
+
+
+def check_site(root):
+    root = root.resolve()
+    paths = [root / "index.html", *sorted((root / "pages").rglob("*.html"))]
+    pages = {path: parse_page(path) for path in paths}
+    for path, page in pages.items():
+        for reference in page.files:
+            url = urlsplit(reference)
+            if url.scheme or url.netloc:
+                continue
+            if url.path.startswith("/"):
+                raise ValueError(f"Use a relative path for GitHub Pages: {reference}")
+            target = (path.parent / unquote(url.path)).resolve() if url.path else path
+            if not target.is_relative_to(root):
+                raise ValueError(f"Reference leaves the site directory: {reference}")
+            if not target.is_file() or target.stat().st_size == 0:
+                raise ValueError(f"Missing or empty file: {reference}")
+            if target in pages and url.fragment and unquote(url.fragment) not in pages[target].ids:
+                raise ValueError(f"{path.name}: missing target in {reference}")
 
 
 if __name__ == "__main__":

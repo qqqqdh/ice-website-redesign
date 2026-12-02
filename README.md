@@ -8,21 +8,21 @@
 
 ## 파일 구성
 
-- `index.html`: 메뉴, 공지사항, 학사일정, 학과소개, 학과활동과 상세창의 HTML. 콘텐츠도 이 파일에서 수정합니다.
-- `src/style.css`: 색상, 버튼, 탭, 상세창과 PC·모바일 반응형 배치.
-- `src/app.js`: 모바일 메뉴, 공지 탭 전환, 상세창 열기·닫기와 키보드 조작.
-- `assets/`: 메인 이미지, 교표와 하단 슬로건.
+- `index.html`은 학과 홈입니다. `pages/`에는 학과 소개, 입학안내, 공지사항, 열린광장, 취업안내, ABEEK 페이지가 있습니다.
+- `src/style.css`는 공통 메뉴와 하위 페이지의 스타일을, `src/home.css`는 학과 홈의 배너·빠른 메뉴·공지·학사일정·활동 카드 배치를 담당합니다.
+- `src/app.js`의 `menuItems`에서 모든 페이지에 공통으로 표시하는 메가 메뉴의 하위 항목과 링크를 관리합니다.
+- `assets/`에는 프로젝트에서 사용해 온 캠퍼스 이미지와 교표 등이 있습니다.
 - `licenses/`: 외부 디자인 자산과 관련 라이선스 고지.
 
 ## 디자인 참고
 
 팀 디자인 자산: https://astryx-design-gallery.selbo06.chatgpt.site
 
-## 동작
+## 수업 내용 적용
 
-공지 유형은 마우스 또는 좌우 방향키·Home·End로 선택합니다. 공지나 학과활동을 누르면 기본 HTML `dialog` 상세창이 열리며 닫기 버튼, Escape 또는 배경 클릭으로 닫습니다. 모바일 메뉴는 메뉴 버튼이나 Escape로 닫을 수 있습니다.
+3·4주차의 링크, 목록, 표와 `details`·`summary`로 페이지를 구성했습니다. PC에서는 대메뉴에 마우스를 올리면 하위 항목이 열립니다. 키보드로는 대메뉴에서 Enter로 열고 Tab으로 이동하며 Escape로 닫습니다. 모바일에서는 ‘메뉴 열기’를 누른 뒤 카테고리를 선택합니다. 메뉴 전환에는 13주차의 DOM 선택과 이벤트 처리를 사용합니다.
 
-공지·학사일정·학과활동은 예시 데이터입니다. 최신 브라우저의 기본 dialog 기능을 사용합니다.
+학과와 교육과정 설명은 학교 안내를 요약했습니다. 이수체계도는 학번별 원본으로, 게시판·갤러리는 공식 목록으로 연결됩니다. 입학과 편입은 각각 입학처와 편입학 모집요강으로 연결됩니다. [학과 공식 소개](https://www.sungkyul.ac.kr/sungkyulice/4158/subview.do) · [교육안내](https://www.sungkyul.ac.kr/sungkyulice/4162/subview.do) · [ABEEK](https://www.sungkyul.ac.kr/sungkyulice/4170/subview.do)
 
 ## 수정 반영
 
@@ -36,7 +36,7 @@ HTML, CSS 또는 JavaScript를 수정하고 브라우저를 새로고침합니�
 
 그다음부터는 PR이 `main` 브랜치에 병합되면 자동으로 배포됩니다. 실행 결과와 배포 링크는 Actions 및 `github-pages` 환경에서 확인할 수 있습니다.
 
-워크플로는 `index.html`, `src/style.css`, `src/app.js`, `assets/`만 배포합니다. 링크와 파일 경로가 상대 경로이므로 저장소 하위 주소에서도 동작합니다.
+워크플로는 `index.html`, `pages/`, 두 스타일시트, `src/app.js`, `assets/`를 배포합니다. 로컬 페이지와 파일은 상대 경로로 연결해 저장소 하위 주소에서도 동작합니다.
 
 ## GitHub Flow로 작업하기
 

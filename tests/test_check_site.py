@@ -38,6 +38,17 @@ class CheckSiteTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing or empty file"):
             self.check('<link href="empty.css">')
 
+    def test_subpage_paths_and_cross_page_anchors(self):
+        (self.root / "pages").mkdir()
+        guide = self.root / "pages" / "guide.html"
+        guide.write_text('<a id="tracks" href="../index.html#home">Home</a>', encoding="utf-8")
+        self.check('<a id="home" href="pages/guide.html#tracks">Tracks</a>')
+        with self.assertRaises(ValueError):
+            self.check('<a id="home" href="pages/guide.html#missing">Tracks</a>')
+        guide.write_text('<img src="missing.png">', encoding="utf-8")
+        with self.assertRaises(ValueError):
+            self.check('<a href="pages/guide.html">Guide</a>')
+
     def test_rejects_paths_outside_the_site(self):
         for path in ("../outside.css", "/style.css", "%2e%2e/outside.css"):
             with self.subTest(path=path), self.assertRaises(ValueError):
